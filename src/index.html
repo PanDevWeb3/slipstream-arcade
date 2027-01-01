@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="Three original skill games. One 90-second relay. An offline arcade with local ghosts and a spectator screen.">
+<title>Slipstream Arcade</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23090b12'/%3E%3Cpath fill='%23d3ff3d' d='M14 8H44L36 18H20L32 28L23 40H4L12 30H19L7 20Z'/%3E%3C/svg%3E">
+<style>@STYLE@</style>
+</head>
+<body>
+<div id="library" hidden>
+ <img id="art0" alt="" src="@file(fox.webp)">
+ <img id="art1" alt="" src="@file(hare.webp)">
+ <img id="art2" alt="" src="@file(lynx.webp)">
+ <img id="scene0" alt="" src="@file(stadium.webp)">
+ <img id="scene1" alt="" src="@file(sky.webp)">
+ <img id="scene2" alt="" src="@file(city.webp)">
+ <audio id="track" loop preload="auto" src="@file(rush.mp3)"></audio>
+</div>
+<main id="arcade">
+ <div class="backdrop" aria-hidden="true"></div>
+ <div id="hub"></div>
+ <section id="stage" hidden>
+   <div id="hud"></div>
+   <div id="viewport">
+     <canvas id="field" tabindex="0" aria-label="Game"></canvas>
+     <div id="countdown" hidden></div>
+   </div>
+   <div id="strip"></div>
+ </section>
+ <div id="overlay" hidden></div>
+ <input id="cardfile" hidden type="file" accept=".png,image/png">
+ <div id="toast" role="status" hidden></div>
+ <noscript>This arcade requires JavaScript. Open the file in a web browser.</noscript>
+</main>
+<script>
+(() => {
+'use strict';
+const DECKS = @DECKS@;
+const DEMO_CARD = @DEMO@;
+@SCRIPTS@
+})();
+</script>
+<script type="text/plain" id="licenses">@NOTICES@</script>
+</body>
+</html>
