@@ -1,0 +1,13 @@
+build/
+__pycache__/
+.venv/
+.idea/*
+!.idea/.name
+!.idea/inspectionProfiles/
+!.idea/modules.xml
+!.idea/Slipstream.iml
+!*.run.xml
+node_modules/
+reports/
+*.log
+.DS_Store

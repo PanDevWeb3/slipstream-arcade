@@ -1,0 +1,7 @@
+[run]
+source = tools
+branch = True
+[report]
+show_missing = True
+omit =
+  tools/__init__.py
