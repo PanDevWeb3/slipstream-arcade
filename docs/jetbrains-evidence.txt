@@ -1,0 +1,42 @@
+SLIPSTREAM ARCADE     /     PYCHARM COMMUNITY EDITION
+Selected log lines from the development environment, 31 December 2026 UTC.
+Personal paths and IDE initialization warnings have been omitted.
+The words Done and OK apply to the tooling commands and the test run respectively.
+
+01   Command-line formatting and inspections
+
+PyCharm 2024.3.5, build PC-243.26053.29 Formatter
+10 file(s) scanned.
+10 file(s) formatted.
+Starting up PyCharm 2024.3.5 (build PC-243.26053.29)…done.
+Done.
+Inspection profile    .idea/inspectionProfiles/Arcade.xml
+
+02   Python unit tests and coverage
+
+PyCharm helpers       coverage_runner/run_coverage.py and pycharm/_jb_unittest_runner.py
+Test target           tests/
+Coverage scope        tools/ only, branch measurement enabled. Excludes frontend and browser tests.
+
+##teamcity[testCount timestamp='2026-12-31T18:06:52.695' count='8']
+Ran 8 tests in 70.524s
+OK
+
+Completed test names taken from the testFinished records
+
+test_build
+test_coach_inputs
+test_gate_speed
+test_idle_rider_cannot_score
+test_no_hidden_drone_swaps
+test_one_pixel_rail_error
+test_rotation
+test_trick_shots_solvable
+
+Name               Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------
+tools/build.py        38      6      4      2    81%   11-12, 46-49
+tools/courses.py      94      0     34      0   100%
+tools/pacer.py        55      0     22      1    99%   27->52
+--------------------------------------------------------------
+TOTAL                187      6     60      3    96%

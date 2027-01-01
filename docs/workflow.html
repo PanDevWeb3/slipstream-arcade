@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d15">
+<meta name="description" content="An idle rider collected points on six courses. See how JetBrains PyCharm and a second test in the game engine verified the fix. Compare both course sets live.">
+<title>210 points. Zero input. | Slipstream Arcade</title>
+<style>
+@FONTS@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--lime:#d4ff3c;--ice:#66edff;--ink:#0b0d15;--rule:#323747;--muted:#c2cada;--mono:JetMono,monospace;--title:Anton,Impact,sans-serif}
+html{background:var(--ink);color:#f8f9fc;font:100%/1.55 Outfit,system-ui,sans-serif}
+body,h1,h2,p,figure{margin:0}
+body{background:linear-gradient(182deg,#101729,transparent 43rem)}
+a{color:var(--lime);text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:white}
+:focus-visible{outline:3px solid var(--ice);outline-offset:4px}
+.wrap{width:min(90%,68rem);margin-inline:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:5.1rem}
+header{border-bottom:1px solid var(--rule)}
+header a{font-weight:600;text-decoration:none}
+.brand{font:1.25rem/1 var(--title);text-transform:uppercase;transform:skew(-7deg);color:white}
+.brand span,h1 span{color:var(--lime)}
+.brand svg{vertical-align:-.18em;width:1.3em;height:1.3em;fill:var(--lime)}
+.hero{isolation:isolate;position:relative;overflow:hidden;padding:clamp(2.5rem,6vw,4.5rem) 0 3rem}
+.hero:after{position:absolute;inset:0 0 0 39%;content:"";z-index:-1;background:url('@file(hare.webp)') center 36%/cover no-repeat;mask-image:linear-gradient(90deg,transparent,black 38%,black 94%,transparent),linear-gradient(0deg,transparent,black 19%);mask-composite:intersect}
+.kicker,figcaption,.small,button,summary{font:700 .89rem/1.45 var(--mono)}
+.kicker{color:var(--ice);text-transform:uppercase;letter-spacing:.065em}
+h1,h2{font:400 clamp(4.25rem,8.2vw,6.7rem)/1.03 var(--title);letter-spacing:-.013em;text-transform:uppercase}
+h1{margin:1.1rem 0 1.35rem;transform:skew(-6deg);width:fit-content;padding-left:.07em;text-shadow:0 .08em .24em #07132799}
+h1 span{display:block}
+.hero p{width:min(49%,31rem);font-size:clamp(1.15rem,2vw,1.35rem);line-height:1.4;text-wrap:pretty}
+figure{border-block:1px solid #424c63;background:#111725;padding:clamp(1rem,3vw,2.1rem);position:relative}
+figure:before{content:"";position:absolute;inset:-1px auto auto 0;width:17%;border-top:.22rem solid var(--lime)}
+.row{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:1rem}
+figcaption,.small{color:var(--muted);text-transform:uppercase;letter-spacing:.035em}
+figcaption b{color:white;display:block;font:400 1.95rem/1.3 var(--title);margin-bottom:.25rem}
+.toggle{display:flex;width:fit-content;border:1px solid #46516e;border-radius:.3rem;background:var(--ink);padding:.2rem;gap:.15rem}
+button{cursor:pointer;color:white;background:none;border:0;padding:.78rem 1rem;border-radius:.16rem}
+button[aria-pressed=true]{background:var(--lime);color:#101311}
+button[aria-pressed=false]:hover{background:#2e3650}
+#viz svg{display:block;width:100%;height:auto;margin-top:1rem}
+#viz{position:relative}
+.readout{font-size:1.09rem;color:var(--muted);margin:.6rem 0 1rem}
+.readout b{color:var(--lime)}
+#results{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:.3rem;margin-top:1.4rem}
+#results i{height:.7rem;background:#3e536d;border-radius:.05rem}
+#results i.hit{background:#ff9668}
+.stats strong{display:block;font:400 2.15rem/1.3 var(--title);color:#fff}
+.stats{display:flex;align-items:center;justify-content:space-between;gap:2rem;margin-top:1.6rem;border-top:1px solid #344055;padding-top:1.2rem}
+.stats p{color:#c7cfdf;max-width:40rem}
+#score{color:var(--lime);white-space:nowrap}
+.stats>div{flex-shrink:0}
+.story{max-width:45rem;margin:3.7rem auto 5rem}
+h2{font-size:clamp(2rem,4.6vw,3rem);margin:2.7rem 0 1rem;line-height:1.16;text-wrap:balance}
+.story p{font-size:1.17rem;line-height:1.63;margin-bottom:1.1rem;color:#cfd6e5;text-wrap:pretty}
+strong{color:#fff}
+pre,code{font:500 .94rem/1.6 var(--mono)}
+code{color:var(--ice)}
+pre{padding:1rem 1.25rem;background:#151c2b;border-left:3px solid var(--ice);overflow:auto;margin:1.3rem 0}
+pre.diff{border-color:var(--lime)}
+del{text-decoration:none;color:#ffad87}
+ins{text-decoration:none;color:var(--lime)}
+summary{cursor:pointer;color:var(--ice);padding:.9rem 0}
+details{border-block:1px solid var(--rule);margin:1.6rem 0}
+details pre{font-size:.85rem}
+footer{border-top:1px solid var(--rule);flex-wrap:wrap;padding:1.25rem 0 2.2rem}
+footer details{width:100%;margin:0;border:0;min-width:0}
+footer summary{font-size:.82rem;color:#aeb9cf}
+footer pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:720px){
+ .wrap{width:91%}
+ .hero{padding:2.3rem 0 1.6rem}
+ .hero:after{inset:0 0 0 29%;height:80%;background-position:50% 32%;mask-image:linear-gradient(90deg,transparent,black 80%),linear-gradient(0deg,transparent,black 34%);mask-composite:intersect}
+ .hero p{width:100%;font-size:1.08rem;text-shadow:1px 1px 6px #060a17}
+ h1{font-size:clamp(3.1rem,10.9vw,4.4rem);padding-bottom:1.2rem}
+ .brand{font-size:1.01rem}
+ header{min-height:4.5rem}
+ header a{font-size:.94rem}
+ .kicker{font-size:.78rem;letter-spacing:.025em}
+ .toggle{width:100%}button{flex:1;font-size:.83rem;padding:.75rem .35rem}
+ .stats{display:block;margin-top:1rem}
+ .stats p{margin-top:.55rem}
+ .stats strong{font-size:1.8rem}
+ #results{grid-template-columns:repeat(16,1fr)}
+ .story{margin:2.5rem auto}
+ .story p{font-size:1.09rem}
+ figcaption,.small{font-size:.8rem}
+ figcaption b{font-size:1.6rem}
+ .readout{font-size:1rem}
+ pre,code{font-size:.84rem}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+<a class="brand" href="https://slipstream-arcade.bubblymyrtle512.chatgpt.site/?lang=en"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8H44L36 18H20L32 28L23 40H4L12 30H19L7 20Z"/></svg> Slipstream <span>Arcade</span></a>
+<a href="https://slipstream-arcade.bubblymyrtle512.chatgpt.site/?lang=en#ghostline">Play Ghostline</a>
+</header>
+<main class="wrap">
+<section class="hero">
+<div class="kicker">AI workflow &nbsp; / &nbsp; PyCharm + Codex</div>
+<h1>210 points.<span>Zero input.</span></h1>
+<p>A visitor could walk away from the booth and still score. An empty replay became the most useful test in Slipstream Arcade.</p>
+</section>
+<figure aria-labelledby="fig-title">
+<div class="row">
+<figcaption id="fig-title"><b>Replay the idle test</b>Ghostline &nbsp; / &nbsp; Course 27 &nbsp; / &nbsp; First 12.5 s</figcaption>
+<div class="toggle" role="group" aria-label="Course generator version">
+<button type="button" id="early" aria-pressed="true">Early courses</button>
+<button type="button" id="shipped" aria-pressed="false">Release build</button>
+</div>
+</div>
+<div id="viz"></div>
+<div aria-live="polite" aria-atomic="true">
+<p id="detail" class="readout">On course 27, the rider drifted to the lower boundary and passed two rings.</p>
+<div class="stats">
+<div><div class="small">Course 27 &nbsp; / &nbsp; 30 s</div><strong id="score">210 PTS</strong></div>
+<p id="report">In the early set, 6 of 32 courses paid points without any input. In the release set, none do.</p>
+</div>
+</div>
+<div id="results" aria-hidden="true"></div>
+<noscript><p>The page uses JavaScript to rerun both sets of courses. The results and test log are also documented below.</p></noscript>
+</figure>
+<article class="story">
+<h2>A perfectly accurate replay of a bad score</h2>
+<p>In Ghostline, holding the mouse lifts a rider through rings. Let go and the rider drops. The first course generator sometimes placed a ring so low that it overlapped the resting position. A player who never touched the mouse could still pick up 105 points per ring.</p>
+<p>Recording and replaying the same actions produced the same score. That check passed. A more useful question was what score a completely empty recording should earn.</p>
+<h2>One change to the generator</h2>
+<p>OpenAI Codex generated the course code and used a no-input test to check the result. The original generator allowed ring centers between 20% and 80% of the playfield height. Narrowing the range left a gap between the largest possible ring and either boundary.</p>
+<pre class="diff" aria-label="Old and new choices for ring centers"><del>− range(20, 81, 2)</del>
+<ins>+ range(24, 77, 2)</ins></pre>
+<p><strong>JetBrains PyCharm Community 2024.3.5</strong> ran the Python suite with its bundled test and coverage runners. One regression test checks all 832 openings, including the radius of each ring. The pilot stops at 5.5% or 94.5% of the playfield height.</p>
+<pre><code>for _, rings, __ in self.days:
+    for _, y, radius in rings:
+        self.assertGreater(y - radius, 0.055)
+        self.assertLess(y + radius, 0.945)</code></pre>
+<p>PyCharm’s command-line formatter and inspection runner also checked the Python project. All eight tests passed, with 96% coverage of the Python build, course and pace tools in the recorded run. Browser rendering and JavaScript are outside that coverage number.</p>
+<details><summary>View PyCharm test and coverage output</summary><pre>@RUNNER@</pre></details>
+<h2>Check the rule in the game</h2>
+<p>The interactive chart above runs the arcade’s actual JavaScript simulation. It gives the same engine two sets of 32 courses, each with an empty input list. Each round lasts 3,600 steps, or 30 seconds of play. The only difference is which course generator supplied the rings.</p>
+<p>The early set awarded points on courses 3, 10, 16, 17, 18 and 27. The release set awarded <strong>zero points on all 32</strong>. Keeping both tests protects the geometry of the courses and the way the game scores them.</p>
+<h2>Why a booth needs a replay</h2>
+<p>A guest can play once and leave a challenge for the next hundred visitors. The same compact input recording drives the rival, animates the spectator screen and fits inside a PNG. In a separate check, 640 simulated runs matched both their replays and their imported card data.</p>
+<p><a href="https://slipstream-arcade.bubblymyrtle512.chatgpt.site/?lang=en#duel">Try the 3,785-point ghost</a> or <a href="https://slipstream-arcade.bubblymyrtle512.chatgpt.site/Slipstream-Play.zip">download the offline arcade</a>.</p>
+<p><a href="https://slipstream-arcade.bubblymyrtle512.chatgpt.site/Slipstream-Source.zip">Get the code, both course sets and the tests</a>.</p>
+<details><summary>Production credits and scope</summary>
+<p>OpenAI Codex generated the game designs, code, tests, demo and writing from the brief. OpenAI image generation and Sound produced the illustrations and music. This workflow used PyCharm from the command line. The demos use scripted inputs. All reported results are software tests, with no claim of a physical event trial.</p></details>
+</article>
+</main>
+<footer class="wrap"><span class="small">Slipstream Arcade &nbsp; / &nbsp; Ghostline</span><a href="https://slipstream-arcade.bubblymyrtle512.chatgpt.site/?lang=en">Open the arcade</a>
+<details><summary>Code and font licenses</summary><pre>@NOTICE@</pre></details></footer>
+<script>
+'use strict';
+@ENGINE@
+@CASE@
+</script>
+</body>
+</html>
